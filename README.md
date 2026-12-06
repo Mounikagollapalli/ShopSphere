@@ -1,54 +1,92 @@
 # ShopSphere – Smart E-Commerce Platform
 
-ShopSphere is a React + Vite e-commerce demo with a customer storefront and an admin dashboard.
+ShopSphere is a responsive e-commerce demo built with React and Vite. It includes a customer storefront for browsing and managing shopping activity, along with an admin dashboard for managing the store.
+
+## Features
+
+### Customer storefront
+- Browse the product catalogue.
+- Search and filter products.
+- Add and remove products from the shopping cart.
+- Save products to a wishlist.
+- Place and view orders.
+
+### Admin dashboard
+- Manage product inventory.
+- View and manage customer orders.
+- Review sales and store analytics through dashboard charts.
 
 ## Tech stack
 
-- React + Vite
-- Tailwind CSS and Recharts
-- Browser storage for demo accounts, cart, wishlist, products, and orders
-- Vercel Serverless Functions for Razorpay order creation and payment verification
-- Razorpay Checkout (Test Mode)
+- **Frontend:** React 19, JavaScript, Vite
+- **Styling:** Tailwind CSS
+- **Routing:** React Router
+- **HTTP client:** Axios
+- **Charts:** Recharts
+- **Icons:** Lucide React
+- **Development tools:** ESLint
 
-## Run locally
+## Getting started
 
-1. Install dependencies: `npm install`
-2. Create a root `.env` file using `.env.example`.
-3. Set `VITE_RAZORPAY_KEY_ID` to your Razorpay Test Key ID.
-4. Start the app: `npm run dev`.
+### Prerequisites
+- Node.js
+- npm
 
-The Razorpay API functions run on Vercel. For local payment testing, deploy a Preview build or use the Vercel CLI with the private environment variables configured.
+### Run locally
 
-## Vercel environment variables
+1. Clone the repository:
 
-Configure these in the Vercel project for both Preview and Production:
+   ```bash
+   git clone https://github.com/Mounikagollapalli/ShopSphere.git
+   ```
 
-- `VITE_RAZORPAY_KEY_ID`: Razorpay Test Key ID. This is the public checkout key.
-- `RAZORPAY_KEY_ID`: Razorpay Test Key ID for the serverless function.
-- `RAZORPAY_KEY_SECRET`: Razorpay Test Key Secret. Keep this private; never prefix it with `VITE_` and never commit it to GitHub.
+2. Open the project folder:
 
-After changing environment variables, create a new deployment.
+   ```bash
+   cd ShopSphere
+   ```
 
-## Payment flow
+3. Install dependencies:
 
-1. Checkout sends product IDs and quantities to `/api/payments/create-order`.
-2. The Vercel function validates products, prices, and stock against the server-side demo catalogue.
-3. The function creates a Razorpay order using the private server-side credentials.
-4. Razorpay Checkout opens in the browser.
-5. Checkout sends the payment response to `/api/payments/verify`.
-6. The Vercel function checks the HMAC signature and confirms the payment and order with Razorpay.
-7. Only after verification does the storefront save the paid order, clear the cart, and show the **Start Shopping** link.
+   ```bash
+   npm install
+   ```
 
-Health check: `/api/health`.
+4. Start the development server:
 
-## Demo data and limitations
+   ```bash
+   npm run dev
+   ```
 
-- Products, demo accounts, cart, wishlist, and orders are stored in the current browser. They are not shared between different browsers or devices.
-- Demo account credentials are stored locally in the browser and are not production authentication.
-- The catalogue used for server-side payment validation is `payment-server/catalog.json`. Keep its prices aligned with the storefront catalogue when editing demo products.
-- Use Razorpay Test Mode only. This project is a portfolio/demo application, not a production commerce platform for real customer data.
-- The Razorpay secret is used only by Vercel serverless functions and must remain in Vercel's encrypted environment variables.
+5. Open the local URL printed in the terminal.
+
+### Build for production
+
+```bash
+npm run build
+```
+
+To preview the production build locally:
+
+```bash
+npm run preview
+```
+
+## Data and application scope
+
+- The current version does not include Login or Sign Up pages.
+- Cart, wishlist, and other demo application data are stored in the browser; data is local to that browser.
+- Razorpay checkout, test credentials, and payment-verification serverless functions are not part of the current version.
+- No Render service or separate payment backend is required for the current demo.
 
 ## Deployment
 
-The project is a standard Vite app on Vercel. API handlers live in the root `api/` directory and run as Vercel Serverless Functions. No Render service or external JSON Server is required for the browser-local demo flow.
+ShopSphere is a Vite frontend application and can be deployed to **Vercel** by importing this GitHub repository.
+
+Use the default Vite build settings:
+- **Build command:** `npm run build`
+- **Output directory:** `dist`
+
+---
+
+This project is built for learning and portfolio demonstration. It is not intended to process real customer transactions.
